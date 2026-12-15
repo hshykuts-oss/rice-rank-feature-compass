@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## App source
+
+- The whole app is the self-contained static file `docs/index.html` (inline CSS and vanilla JS, no dependencies); `src/routes/index.tsx` only embeds it via a `?raw` import. Change the app in `docs/index.html` only — why: GitHub Pages serves `/docs` with no build step, and there must be a single implementation.
+- Keep `docs/index.html` free of absolute or root-relative URLs and keep `docs/.nojekyll` — why: it must work under a GitHub Pages repository subpath.
